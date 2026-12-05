@@ -10,7 +10,7 @@ locals {
   }
 
   service_linked_roles = {
-    platform = []
+    platform = ["elasticache.amazonaws.com"]
     infra = [
       "ecs.amazonaws.com",
       "ecs.application-autoscaling.amazonaws.com",
