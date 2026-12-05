@@ -1,0 +1,16 @@
+# IDE / OS
+.idea/
+*.iml
+.DS_Store
+
+# Account-specific values (copy from config/bootstrap.tfvars.example)
+config/bootstrap.tfvars
+
+# Terraform local files
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+crash.log
+crash.*.log

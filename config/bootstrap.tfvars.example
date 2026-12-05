@@ -1,0 +1,28 @@
+aws_region = "eu-west-1"
+
+github_owner        = "maga-zargaryan"
+github_reviewer_ids = [0] # numeric IDs of production approvers: gh api users/<login> --jq .id
+
+# Created by this layer. Public, because environments with required reviewers and
+# branch protection need a paid plan for private repositories.
+repository_visibility = "public"
+
+repositories = {
+  bootstrap = { name = "retail-bootstrap", description = "Retail Store: account foundation (state, CI roles, GitHub settings)" }
+  platform  = { name = "retail-platform-infra", description = "Retail Store: network, keys, certificates and image repositories" }
+  infra     = { name = "retail-infra", description = "Retail Store: ECS Fargate workload, data stores and edge" }
+  app       = { name = "retail-app", description = "Retail Store: microservices source and container image releases" }
+}
+
+# A repository needs a main branch before it can be protected: leave this empty on
+# the first apply, push main to each repository, then list them and apply again.
+protected_repositories = []
+
+route53_zone_name = "REPLACE_WITH_EXISTING_ZONE_NAME"
+route53_zone_id   = "REPLACE_WITH_EXISTING_ZONE_ID"
+
+alert_email      = "REPLACE_WITH_ALERT_EMAIL"
+budget_limit_usd = "30.0"
+
+# Production stages in retail-platform-infra and retail-infra run only when true.
+production_enabled = false

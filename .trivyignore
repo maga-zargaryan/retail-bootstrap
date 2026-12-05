@@ -1,0 +1,6 @@
+# State and plan buckets use SSE-S3 (AES-256). A customer-managed KMS key adds cost
+# and key-policy coupling to the one layer every other layer depends on.
+AVD-AWS-0132
+# Server access logging is not enabled on the state and plan buckets; object-level
+# history is kept by versioning and API activity by the account's CloudTrail.
+AVD-AWS-0089
