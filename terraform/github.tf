@@ -92,8 +92,9 @@ resource "github_actions_environment_variable" "this" {
 }
 
 # Alarm subscriptions in retail-infra; a secret so it is masked in public workflow logs.
+# Plan environments get it too, so plans (including the saved prod plan) keep the subscription.
 resource "github_actions_environment_secret" "alert_email" {
-  for_each = { for k, v in local.github_environments : k => v if v.repo_key == "infra" && v.access == "apply" }
+  for_each = { for k, v in local.github_environments : k => v if v.repo_key == "infra" }
 
   repository  = github_repository_environment.this[each.key].repository
   environment = github_repository_environment.this[each.key].environment
