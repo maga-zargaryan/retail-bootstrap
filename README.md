@@ -14,6 +14,14 @@ retail-bootstrap ─► retail-platform-infra ─► retail-infra
                     retail-app ────┘ (images into ECR)
 ```
 
+## Documentation
+
+| Document | Contents |
+|---|---|
+| [docs/operations.md](docs/operations.md) | Applying, common tasks, first run in a new account, what must never change, common problems |
+
+Whole-project documentation: [retail-app/docs](https://github.com/maga-zargaryan/retail-app/tree/main/docs).
+
 ## What it manages
 
 | Area | Resources |

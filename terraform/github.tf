@@ -13,6 +13,9 @@ resource "github_repository" "this" {
   description = each.value.description
   visibility  = var.repository_visibility
 
+  # Groups the project's repositories: github.com/<owner>?tab=repositories&q=topic:retail-store
+  topics = ["retail-store", "aws", "terraform", "ecs-fargate"]
+
   has_issues             = true
   has_wiki               = false
   has_projects           = false
